@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Baza de date carti</title>
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/c
+ss/bootstrap.min.css"
+integrity="sha384-
+QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEw
+IH"
+crossorigin="anonymous">
+</head>
+<body>
+<nav class="navbar navbar-expand-md bg-dark navbar-dark">
+<!-- Brand -->
+<a class="navbar-brand" href="#">Baza de date carti</a>
+<!-- Toggler/collapsibe Button -->
+<button class="navbar-toggler" type="button" datatoggle="
+collapse"
+data-target="#collapsibleNavbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+<!-- Navbar links -->
+<div class="collapse navbar-collapse"
+id="collapsibleNavbar">
+<ul class="navbar-nav">
+<li class="nav-item"><a class="nav-link"
+th:href="@{/genres/show_genres}">Genuri</a>
+</li>
+</ul>
+</div>
+</nav>
+<div class="container">
+<div class="row">
+<h1>Afisare carte</h1>
+</div>
+<div class="row">
+<div class="col-lg-3">
+<a th:href="@{/books/show_books/showBookAddForm}" class="btn
+btn-primary btn-sm mb-3">
+Adauga carte</a>
+</div>
+</div>
+<table class="table table-striped table-bordered">
+<thead class="table-dark">
+<tr>
+<th>idcarte</th>
+<th>titlu</th>
+<th>autor</th>
+<th>an_lansare</th>
+<th>genuri</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="carte: ${books}">
+<td
+th:text="${carte.id}"></td>
+<td th:text="${carte.bookName}"></td>
+<td
+th:text="${carte.author}"></td>
+<td th:text="${carte.releaseDate}"></td>
+<td>  <ul>
+            <li th:each="gen : ${carte.genres}" th:text="${gen.genre.GenreName}"></li>
+        </ul>
+</td>
+<td><a
+th:href="@{/books/edit/{idcarte}(idcarte=${carte.id})}"
+class="btn btnprimary">
+Modifica</a> <a
+th:href="@{/books/delete/{idcarte}(idcarte=${carte.id})}"
+class="btn btndanger">
+Sterge</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>

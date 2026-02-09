@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Baza de date carti</title>
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/c
+ss/bootstrap.min.css"
+integrity="sha384-
+QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEw
+IH"
+crossorigin="anonymous">
+</head>
+<body>
+<nav class="navbar navbar-expand-md bg-dark navbar-dark">
+<!-- Brand -->
+<a class="navbar-brand" href="/books/show_books">Baza de date carti</a>
+<!-- Toggler/collapsibe Button -->
+<button class="navbar-toggler" type="button" datatoggle="
+collapse"
+data-target="#collapsibleNavbar">
+<span class="navbar-toggler-icon"></span>
+</button>
+</div>
+</nav>
+<br>
+<br>
+<div class="container">
+<div class="row">
+<div
+class="col-lg-6 col-md-6 col-sm-6
+container justify-content-center card">
+<h1 class="text-center">Adauga carte noua</h1>
+<div class="card-body">
+<form th:action="@{/books/show_books/showBookAddForm}"
+th:object="${book}" method="POST">
+<div class="form-group">
+<label> Titlu </label>
+<input type="text" name="titlu"
+th:field="*{bookName}"
+class="form-control"
+placeholder="Introduceti titlul" />
+
+<p th:if="${#fields.hasErrors('bookName')}"
+       th:errors="*{bookName}">
+    </p>
+</div>
+<div class="form-group">
+<label> Autor </label>
+<input type="text" name="autor"
+th:field="*{author}"
+class="form-control"
+placeholder="Introduceti autorul" />
+</div>
+<div class="form-group">
+<label> Data lansare </label>
+<input type="number" name="Data lansare"
+th:field="*{releaseDate}"
+class="form-control"
+placeholder="Introduceti data lansare" />
+</div>
+<div class="form-group" th:each="item : ${genres}">
+    <label>
+            <input type="checkbox"
+                   th:field="*{selids}"
+                   th:value="${item.id}" />
+            <span th:text="${item.GenreName}"></span>
+    </label>
+</div>
+<div class="box-footer">
+<button type="submit"
+class="btn btn-primary">Adauga</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
